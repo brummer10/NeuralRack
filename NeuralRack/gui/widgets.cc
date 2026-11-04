@@ -6,8 +6,6 @@
  * Copyright (C) 2025 brummer <brummer@web.de>
  */
 
-
-
 void boxShadowInset(cairo_t* const cr, int x, int y, int width, int height, bool fill) {
     cairo_pattern_t *pat = cairo_pattern_create_linear (x, y, x + width, y);
     cairo_pattern_add_color_stop_rgba
@@ -96,9 +94,9 @@ void setAreaColour(Widget_t* w, int x, int y, int wi, int h) {
     cairo_pattern_destroy (pat);
 }
 
-void shade_bg_color(Widget_t* w, float shade) {
+void shade_bg_color(Widget_t* w, float shade, float alpha) {
     Colors *c = get_color_scheme(w, NORMAL_);
-    cairo_set_source_rgba(w->crb, c->bg[0]*shade, c->bg[1]*shade, c->bg[2]*shade,1.0);
+    cairo_set_source_rgba(w->crb, c->bg[0]*shade, c->bg[1]*shade, c->bg[2]*shade, alpha);
 }
 
 void round_area(cairo_t *cr, float x, float y, float x1, float y1, float width, float height, float r) {
@@ -168,9 +166,10 @@ void draw_eq_window(void *w_, void* user_data) {
     Widget_t *w = (Widget_t*)w_;
     cairo_push_group (w->crb);
 
-    shade_bg_color(w, 0.5);
     round_rectangle(w->crb, 10 * w->scale.rcscale_x * w->app->hdpi, 10 * w->scale.rcscale_y * w->app->hdpi,
         w->width-20 * w->scale.rcscale_x * w->app->hdpi, w->height-20 * w->scale.rcscale_y * w->app->hdpi, 0.08);
+
+    shade_bg_color(w, 0.5, 1.0);
     cairo_fill_preserve (w->crb);
     cairo_set_line_width(w->crb, 2);
     setFrameColour(w,  10 * w->scale.rcscale_x * w->app->hdpi, 10 * w->scale.rcscale_y * w->app->hdpi,
@@ -201,7 +200,7 @@ void draw_eq_window(void *w_, void* user_data) {
     cairo_stroke (w->crb);
 
     // base colour of the rack label
-    shade_bg_color(w, 0.9);
+    shade_bg_color(w, 0.9, 1.0);
     cairo_move_to (w->crb, (w->scale.init_width*0.18)-tw, 42 * w->app->hdpi);
     cairo_text_path (w->crb, w->label);
     cairo_fill (w->crb);
@@ -216,10 +215,11 @@ void draw_elem(void *w_, void* user_data) {
     Widget_t *w = (Widget_t*)w_;
     cairo_push_group (w->crb);
 
-    shade_bg_color(w, 0.5);
     round_rectangle(w->crb, 10 * w->scale.rcscale_x * w->app->hdpi, 10 * w->scale.rcscale_y * w->app->hdpi,
         w->width-20 * w->scale.rcscale_x * w->app->hdpi, w->height-20 * w->scale.rcscale_y * w->app->hdpi, 0.08);
+    shade_bg_color(w, 0.5, 1.0);
     cairo_fill_preserve (w->crb);
+
     cairo_set_line_width(w->crb, 2);
     setFrameColour(w,  10 * w->scale.rcscale_x * w->app->hdpi, 10 * w->scale.rcscale_y * w->app->hdpi,
         w->width-20 * w->scale.rcscale_x * w->app->hdpi, w->height-20 * w->scale.rcscale_y * w->app->hdpi);
@@ -249,7 +249,7 @@ void draw_elem(void *w_, void* user_data) {
     cairo_stroke (w->crb);
 
     // base colour of the rack label
-    shade_bg_color(w, 0.9);
+    shade_bg_color(w, 0.9, 1.0);
     cairo_move_to (w->crb, (w->scale.init_width*0.18)-tw, 34 * w->app->hdpi);
     cairo_text_path (w->crb, w->label);
     cairo_fill (w->crb);
@@ -260,7 +260,10 @@ void draw_elem(void *w_, void* user_data) {
     cairo_fill_preserve (w->crb);
     boxShadowInset(w->crb,20 * w->app->hdpi,44 * w->app->hdpi,
                                             400 * w->app->hdpi, 30 * w->app->hdpi, true);
-    cairo_fill (w->crb);
+    cairo_fill_preserve (w->crb);
+    setFrameColour(w, 20 * w->app->hdpi,44 * w->app->hdpi,
+                                            400 * w->app->hdpi, 30 * w->app->hdpi);
+    cairo_stroke (w->crb);
 
     use_text_color_scheme(w, NORMAL_);
     X11_UI* ui = (X11_UI*)w->parent_struct;
@@ -303,7 +306,7 @@ void draw_ir_elem(void *w_, void* user_data) {
     Widget_t *w = (Widget_t*)w_;
     cairo_push_group (w->crb);
 
-    shade_bg_color(w, 0.5);
+    shade_bg_color(w, 0.5, 1.0);
     round_rectangle(w->crb, 10 * w->scale.rcscale_x * w->app->hdpi, 10 * w->scale.rcscale_y * w->app->hdpi,
         w->width-20 * w->scale.rcscale_x * w->app->hdpi, w->height-20 * w->scale.rcscale_y * w->app->hdpi, 0.08);
     cairo_fill_preserve (w->crb);
@@ -424,7 +427,7 @@ static void draw_window(void *w_, void* user_data) {
     cairo_set_line_width(w->crb, 1);
     // lower contour of the main label
     cairo_set_source_rgba(w->crb, 0.33, 0.33, 0.33, 1);
-    shade_bg_color(w, 1.8);
+    shade_bg_color(w, 1.8, 1.0);
     cairo_stroke (w->crb);
 
     // base colour of the main label

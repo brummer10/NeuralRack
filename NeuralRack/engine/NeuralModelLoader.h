@@ -7,6 +7,8 @@
  * Copyright (C) 2024 brummer <brummer@web.de>
  */
 
+#pragma once
+
 #ifdef _WIN32
 #define MINGW_STDTHREAD_REDUNDANCY_WARNING
 #endif
@@ -23,7 +25,6 @@
 
 #include "StreamingResampler.h"
 
-#pragma once
 
 #ifndef NEURAL_MODEL_LOADER_H_
 #define NEURAL_MODEL_LOADER_H_

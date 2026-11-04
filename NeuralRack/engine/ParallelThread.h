@@ -60,6 +60,8 @@
  *      proc.stop(); 
  */
 
+#pragma once
+
 #if defined(_WIN32)
 #define MINGW_STDTHREAD_REDUNDANCY_WARNING
 #include <windows.h>
@@ -76,7 +78,6 @@
 
 #include <pthread.h>
 
-#pragma once
 
 #ifndef PARALLEL_THREAD_H_
 #define PARALLEL_THREAD_H_

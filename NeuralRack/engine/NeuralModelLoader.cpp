@@ -14,8 +14,8 @@ namespace neuralrack {
 
 NeuralModelLoader::NeuralModelLoader(std::condition_variable *Sync)
     : model(nullptr), SyncWait(Sync) {
-    neuralLoader.SetDefaultMaxAudioBufferSize(4096);
-    maxBufferSize = 4096;
+    neuralLoader.SetDefaultMaxAudioBufferSize(8192);
+    maxBufferSize = 8192;
     loudness = 0.0;
     nGain = 1.0;
     needResample = 0;

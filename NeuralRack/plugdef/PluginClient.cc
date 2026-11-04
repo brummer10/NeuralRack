@@ -86,7 +86,7 @@ public:
     }
 
     bool setGuiScale(double scale) override {
-        neuralRack.getMain()->hdpi = scale;
+        //neuralRack.getMain()->hdpi = scale;
         return true;
     }
 
